@@ -21,6 +21,7 @@ locals {
 resource "azurerm_cosmosdb_account" "this" {
   #checkov:skip=CKV_AZURE_99:Public access is off unless the caller turns it on, and data roles are still needed
   #checkov:skip=CKV_AZURE_100:Microsoft's keys encrypt the data. A customer-managed key needs a vault that outlives the account
+  #checkov:skip=CKV_AZURE_140:Local sign-in is off. The check looks for local_authentication_disabled, which azurerm 5 renamed to local_authentication_enabled
   name                = var.name
   location            = var.location
   resource_group_name = var.resource_group_name
